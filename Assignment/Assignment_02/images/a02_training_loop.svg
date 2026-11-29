@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="780" viewBox="0 0 1000 780" role="img" aria-labelledby="t d">
+<title id="t">The train_model training loop</title>
+<desc id="d">Setup: seed 42, model, CrossEntropyLoss, AdamW. For each epoch: a training phase in model.train() with zero_grad, forward pass, loss, backward and step on every batch; a validation phase in model.eval() with torch.no_grad; then a decision: is val_acc better than the best so far, or equal within 1e-12 with a lower val_loss. If yes, deepcopy the state_dict as best_state. Append the epoch numbers to history. After the loop, load best_state back into the model and return the model and history.</desc>
+<style>
+  svg {
+    --surface: #fcfcfb; --border: rgba(11,11,11,0.10); --line: #d9d8d0;
+    --ink-1: #0b0b0b; --ink-2: #52514e; --ink-3: #898781;
+    --blue: #2563eb; --blue-w: rgba(37,99,235,0.10);
+    --orange: #ea580c; --orange-w: rgba(234,88,12,0.10);
+    --teal: #0d9488; --teal-w: rgba(13,148,136,0.12);
+    --purple: #7c3aed; --purple-w: rgba(124,58,237,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --surface: #1a1a19; --border: rgba(255,255,255,0.10); --line: #3a3a36;
+      --ink-1: #ffffff; --ink-2: #c3c2b7; --ink-3: #9a988f;
+      --blue: #60a5fa; --blue-w: rgba(96,165,250,0.18);
+      --orange: #fb923c; --orange-w: rgba(251,146,60,0.18);
+      --teal: #2dd4bf; --teal-w: rgba(45,212,191,0.18);
+      --purple: #a78bfa; --purple-w: rgba(167,139,250,0.20);
+    }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink-2); }
+  .bg { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+  .title { font-size: 19px; font-weight: 600; fill: var(--ink-1); }
+  .sub { font-size: 13px; fill: var(--ink-2); }
+  .h { font-size: 14px; font-weight: 600; fill: var(--ink-1); }
+  .hs { font-size: 13.5px; font-weight: 600; fill: var(--ink-1); }
+  .s { font-size: 13px; fill: var(--ink-2); }
+  .m { font-size: 12px; fill: var(--ink-3); }
+  .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+  .code, .codes, .codeb { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; fill: var(--ink-1); }
+  .code { font-size: 12.5px; } .codes { font-size: 12px; } .codeb { font-size: 13px; font-weight: 700; }
+  .badge { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+  .card { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+  .panel { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 5 4; }
+  .k-blue { fill: var(--blue-w); stroke: var(--blue); stroke-width: 1.5; }
+  .k-orange { fill: var(--orange-w); stroke: var(--orange); stroke-width: 1.5; }
+  .k-teal { fill: var(--teal-w); stroke: var(--teal); stroke-width: 1.5; }
+  .k-purple { fill: var(--purple-w); stroke: var(--purple); stroke-width: 1.5; }
+  .f-blue { fill: var(--blue); } .f-orange { fill: var(--orange); }
+  .f-teal { fill: var(--teal); } .f-purple { fill: var(--purple); }
+  .t-blue { fill: var(--blue); } .t-orange { fill: var(--orange); }
+  .t-teal { fill: var(--teal); } .t-purple { fill: var(--purple); }
+  .arrow { fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
+  .head { fill: var(--ink-3); }
+  .loop { fill: none; stroke: var(--orange); stroke-width: 1.6; }
+  .loophead { fill: var(--orange); }
+  .yes { fill: none; stroke: var(--teal); stroke-width: 1.6; }
+  .yeshead { fill: var(--teal); }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="999" height="779" rx="12"/>
+<text class="title" x="32" y="44" text-anchor="start">train_model(): what happens in every epoch</text>
+<text class="sub" x="32" y="68" text-anchor="start">Two phases per epoch, one decision, and the best weights are restored after the last epoch.</text>
+<rect class="k-blue" x="32" y="88" width="936" height="56" rx="10" />
+<text class="codes" x="500.0" y="111.5" text-anchor="middle">Setup (once):  torch.manual_seed(42)  ·  model = build_model(9).to(device)  ·  CrossEntropyLoss()</text>
+<text class="codes" x="500.0" y="129.5" text-anchor="middle">AdamW(lr, weight_decay=1e-4)  ·  best_val_acc = −1  ·  best_state = None  ·  history = []</text>
+<line class="arrow" x1="500" y1="144" x2="500" y2="163"/>
+<path class="head" d="M500 170 l-4 -7 h8 z"/>
+<rect class="k-orange" x="32" y="172" width="936" height="478" rx="14" style="fill-opacity:0.35"/>
+<text class="lbl" x="52" y="196" text-anchor="start" style="fill:var(--orange)">for epoch in range(epochs):</text>
+<text class="m" x="948" y="196" text-anchor="end">repeat 12 times by default</text>
+<rect class="k-orange" x="110" y="210" width="600" height="112" rx="10" />
+<text class="lbl" x="124" y="232" text-anchor="start" style="fill:var(--orange)">TRAIN PHASE</text>
+<text class="s" x="228" y="232" text-anchor="start">model.train()  →  Dropout ON, BatchNorm uses batch statistics</text>
+<rect class="card" x="124" y="244" width="100" height="44" rx="7" />
+<text class="codes" x="174.0" y="263" text-anchor="middle">zero_grad()</text>
+<text class="m" x="174.0" y="280" text-anchor="middle">clear</text>
+<line class="arrow" x1="225" y1="266" x2="230" y2="266"/>
+<path class="head" d="M237 266 l-7 -4 v8 z"/>
+<rect class="card" x="238" y="244" width="100" height="44" rx="7" />
+<text class="codes" x="288.0" y="263" text-anchor="middle">model(x)</text>
+<text class="m" x="288.0" y="280" text-anchor="middle">forward</text>
+<line class="arrow" x1="339" y1="266" x2="344" y2="266"/>
+<path class="head" d="M351 266 l-7 -4 v8 z"/>
+<rect class="card" x="352" y="244" width="100" height="44" rx="7" />
+<text class="codes" x="402.0" y="263" text-anchor="middle">criterion()</text>
+<text class="m" x="402.0" y="280" text-anchor="middle">loss</text>
+<line class="arrow" x1="453" y1="266" x2="458" y2="266"/>
+<path class="head" d="M465 266 l-7 -4 v8 z"/>
+<rect class="card" x="466" y="244" width="100" height="44" rx="7" />
+<text class="codes" x="516.0" y="263" text-anchor="middle">backward()</text>
+<text class="m" x="516.0" y="280" text-anchor="middle">gradients</text>
+<line class="arrow" x1="567" y1="266" x2="572" y2="266"/>
+<path class="head" d="M579 266 l-7 -4 v8 z"/>
+<rect class="card" x="580" y="244" width="100" height="44" rx="7" />
+<text class="codes" x="630.0" y="263" text-anchor="middle">step()</text>
+<text class="m" x="630.0" y="280" text-anchor="middle">update</text>
+<text class="m" x="124" y="309" text-anchor="start">for every batch in train_loader; loss and accuracy are summed per SAMPLE, then averaged</text>
+<line class="arrow" x1="410.0" y1="322" x2="410.0" y2="333"/>
+<path class="head" d="M410.0 340 l-4 -7 h8 z"/>
+<rect class="k-orange" x="110" y="342" width="600" height="84" rx="10" />
+<text class="lbl" x="124" y="364" text-anchor="start" style="fill:var(--orange)">VALIDATION PHASE</text>
+<text class="s" x="260" y="364" text-anchor="start">model.eval() + torch.no_grad()  →  Dropout OFF, no gradients</text>
+<rect class="card" x="124" y="376" width="138" height="32" rx="7" />
+<text class="codes" x="193.0" y="396" text-anchor="middle">model(x)</text>
+<line class="arrow" x1="263" y1="392" x2="270" y2="392"/>
+<path class="head" d="M277 392 l-7 -4 v8 z"/>
+<rect class="card" x="278" y="376" width="138" height="32" rx="7" />
+<text class="codes" x="347.0" y="396" text-anchor="middle">criterion()</text>
+<line class="arrow" x1="417" y1="392" x2="424" y2="392"/>
+<path class="head" d="M431 392 l-7 -4 v8 z"/>
+<rect class="card" x="432" y="376" width="138" height="32" rx="7" />
+<text class="codes" x="501.0" y="396" text-anchor="middle">count correct</text>
+<text class="m" x="588" y="396" text-anchor="start">→ val_loss, val_acc</text>
+<line class="arrow" x1="410.0" y1="426" x2="410.0" y2="439"/>
+<path class="head" d="M410.0 446 l-4 -7 h8 z"/>
+<path class="k-purple" d="M260.0 506 L410.0 452 L560.0 506 L410.0 560 Z"/>
+<text class="hs" x="410.0" y="503" text-anchor="middle">val_acc better than best?</text>
+<text class="m" x="410.0" y="522" text-anchor="middle">(or a tie and lower val_loss)</text>
+<line class="yes" x1="560.0" y1="506" x2="715" y2="506"/>
+<path class="yeshead" d="M722 506 l-7 -4 v8 z"/>
+<text class="lbl" x="578.0" y="498" text-anchor="start" style="fill:var(--teal)">yes</text>
+<rect class="k-teal" x="724" y="468" width="232" height="76" rx="10" />
+<text class="codes" x="840.0" y="493.5" text-anchor="middle">best_state =</text>
+<text class="codes" x="840.0" y="510.5" text-anchor="middle">copy.deepcopy(</text>
+<text class="codes" x="840.0" y="527.5" text-anchor="middle">model.state_dict())</text>
+<path class="yes" d="M840 544 V606 H716"/>
+<path class="yeshead" d="M710 606 l7 -4 v8 z"/>
+<line class="arrow" x1="410.0" y1="560" x2="410.0" y2="573"/>
+<path class="head" d="M410.0 580 l-4 -7 h8 z"/>
+<text class="lbl" x="420.0" y="577" text-anchor="start">no</text>
+<rect class="k-blue" x="110" y="582" width="600" height="52" rx="10" />
+<text class="codes" x="410.0" y="603.5" text-anchor="middle">history.append({train_loss, train_acc, val_loss, val_acc})</text>
+<text class="m" x="410.0" y="621.5" text-anchor="middle">then print one line for this epoch</text>
+<path class="loop" d="M110 608 H66 V232 H100"/>
+<path class="loophead" d="M110 232 l-7 -4 v8 z"/>
+<text class="lbl" x="60" y="420" text-anchor="middle" style="fill:var(--orange)">next</text>
+<text class="lbl" x="60" y="436" text-anchor="middle" style="fill:var(--orange)">epoch</text>
+<line class="arrow" x1="500" y1="650" x2="500" y2="669"/>
+<path class="head" d="M500 676 l-4 -7 h8 z"/>
+<rect class="k-teal" x="32" y="678" width="936" height="68" rx="10" />
+<text class="hs" x="500.0" y="707.5" text-anchor="middle">After the loop:  model.load_state_dict(best_state)  →  return model, history</text>
+<text class="s" x="500.0" y="725.5" text-anchor="middle">The model you get back holds the weights of the BEST validation epoch, not the last epoch.</text>
+</svg>

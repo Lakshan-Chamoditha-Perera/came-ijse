@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="t d">
+<title id="t">HistoCNN architecture and shape trace</title>
+<desc id="d">Input (3, 64, 64). Block 1 Conv2d 3 to 32, BatchNorm2d, ReLU, MaxPool2d gives (32, 32, 32) with 960 parameters. Block 2 gives (64, 16, 16) with 18,624. Block 3 gives (128, 8, 8) with 74,112. Block 4 gives (256, 4, 4) with 295,680. AdaptiveAvgPool2d(1) gives (256, 1, 1), Flatten gives 256, Dropout 0.3, Linear 256 to 9 gives 9 raw logits with 2,313 parameters. Total 391,689 trainable parameters. The receptive field grows 4, 10, 22, 46 pixels.</desc>
+<style>
+  svg {
+    --surface: #fcfcfb; --border: rgba(11,11,11,0.10); --line: #d9d8d0;
+    --ink-1: #0b0b0b; --ink-2: #52514e; --ink-3: #898781;
+    --blue: #2563eb; --blue-w: rgba(37,99,235,0.10);
+    --orange: #ea580c; --orange-w: rgba(234,88,12,0.10);
+    --teal: #0d9488; --teal-w: rgba(13,148,136,0.12);
+    --purple: #7c3aed; --purple-w: rgba(124,58,237,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --surface: #1a1a19; --border: rgba(255,255,255,0.10); --line: #3a3a36;
+      --ink-1: #ffffff; --ink-2: #c3c2b7; --ink-3: #9a988f;
+      --blue: #60a5fa; --blue-w: rgba(96,165,250,0.18);
+      --orange: #fb923c; --orange-w: rgba(251,146,60,0.18);
+      --teal: #2dd4bf; --teal-w: rgba(45,212,191,0.18);
+      --purple: #a78bfa; --purple-w: rgba(167,139,250,0.20);
+    }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink-2); }
+  .bg { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+  .title { font-size: 19px; font-weight: 600; fill: var(--ink-1); }
+  .sub { font-size: 13px; fill: var(--ink-2); }
+  .h { font-size: 14px; font-weight: 600; fill: var(--ink-1); }
+  .hs { font-size: 13.5px; font-weight: 600; fill: var(--ink-1); }
+  .s { font-size: 13px; fill: var(--ink-2); }
+  .m { font-size: 12px; fill: var(--ink-3); }
+  .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+  .code, .codes, .codeb { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; fill: var(--ink-1); }
+  .code { font-size: 12.5px; } .codes { font-size: 12px; } .codeb { font-size: 13px; font-weight: 700; }
+  .badge { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+  .card { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+  .panel { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 5 4; }
+  .k-blue { fill: var(--blue-w); stroke: var(--blue); stroke-width: 1.5; }
+  .k-orange { fill: var(--orange-w); stroke: var(--orange); stroke-width: 1.5; }
+  .k-teal { fill: var(--teal-w); stroke: var(--teal); stroke-width: 1.5; }
+  .k-purple { fill: var(--purple-w); stroke: var(--purple); stroke-width: 1.5; }
+  .f-blue { fill: var(--blue); } .f-orange { fill: var(--orange); }
+  .f-teal { fill: var(--teal); } .f-purple { fill: var(--purple); }
+  .t-blue { fill: var(--blue); } .t-orange { fill: var(--orange); }
+  .t-teal { fill: var(--teal); } .t-purple { fill: var(--purple); }
+  .arrow { fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
+  .head { fill: var(--ink-3); }
+  .loop { fill: none; stroke: var(--orange); stroke-width: 1.6; }
+  .loophead { fill: var(--orange); }
+  .yes { fill: none; stroke: var(--teal); stroke-width: 1.6; }
+  .yeshead { fill: var(--teal); }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="999" height="649" rx="12"/>
+<text class="title" x="32" y="44" text-anchor="start">HistoCNN: the shape trace, block by block</text>
+<text class="sub" x="32" y="68" text-anchor="start">The image shrinks (64 → 4) while the number of feature maps grows (3 → 256): the CNN funnel.</text>
+<rect class="k-blue" x="32" y="96" width="108" height="372" rx="10" />
+<text class="h" x="86.0" y="122" text-anchor="middle">Input</text>
+<rect class="k-blue" style="fill-opacity:0.55" x="82.0" y="138.0" width="12" height="112" rx="3"/>
+<rect class="k-blue" style="fill-opacity:0.55" x="78.0" y="142.0" width="12" height="112" rx="3"/>
+<rect class="k-blue" style="fill-opacity:1" x="74.0" y="146.0" width="12" height="112" rx="3"/>
+<text class="codes" x="86.0" y="286" text-anchor="middle">RGB patch</text>
+<text class="codes" x="86.0" y="304" text-anchor="middle">resized to</text>
+<text class="codes" x="86.0" y="322" text-anchor="middle">64×64</text>
+<text class="codeb" x="86.0" y="386" text-anchor="middle">(3, 64, 64)</text>
+<text class="m" x="86.0" y="408" text-anchor="middle">0 params</text>
+<rect class="k-orange" x="154" y="96" width="138" height="372" rx="10" />
+<text class="h" x="223.0" y="122" text-anchor="middle">Block 1</text>
+<rect class="k-orange" style="fill-opacity:0.55" x="218.0" y="146.0" width="22" height="88" rx="3"/>
+<rect class="k-orange" style="fill-opacity:0.55" x="214.0" y="150.0" width="22" height="88" rx="3"/>
+<rect class="k-orange" style="fill-opacity:0.55" x="210.0" y="154.0" width="22" height="88" rx="3"/>
+<rect class="k-orange" style="fill-opacity:1" x="206.0" y="158.0" width="22" height="88" rx="3"/>
+<text class="codes" x="223.0" y="286" text-anchor="middle">Conv2d 3→32</text>
+<text class="codes" x="223.0" y="304" text-anchor="middle">BatchNorm2d</text>
+<text class="codes" x="223.0" y="322" text-anchor="middle">ReLU</text>
+<text class="codes" x="223.0" y="340" text-anchor="middle">MaxPool2d 2×2</text>
+<text class="codeb" x="223.0" y="386" text-anchor="middle">(32, 32, 32)</text>
+<text class="m" x="223.0" y="408" text-anchor="middle">960 params</text>
+<text class="m" x="223.0" y="428" text-anchor="middle">sees 4×4 px</text>
+<rect class="k-orange" x="306" y="96" width="138" height="372" rx="10" />
+<text class="h" x="375.0" y="122" text-anchor="middle">Block 2</text>
+<rect class="k-orange" style="fill-opacity:0.55" x="366.0" y="158.0" width="30" height="64" rx="3"/>
+<rect class="k-orange" style="fill-opacity:0.55" x="362.0" y="162.0" width="30" height="64" rx="3"/>
+<rect class="k-orange" style="fill-opacity:0.55" x="358.0" y="166.0" width="30" height="64" rx="3"/>
+<rect class="k-orange" style="fill-opacity:1" x="354.0" y="170.0" width="30" height="64" rx="3"/>
+<text class="codes" x="375.0" y="286" text-anchor="middle">Conv2d 32→64</text>
+<text class="codes" x="375.0" y="304" text-anchor="middle">BatchNorm2d</text>
+<text class="codes" x="375.0" y="322" text-anchor="middle">ReLU</text>
+<text class="codes" x="375.0" y="340" text-anchor="middle">MaxPool2d 2×2</text>
+<text class="codeb" x="375.0" y="386" text-anchor="middle">(64, 16, 16)</text>
+<text class="m" x="375.0" y="408" text-anchor="middle">18,624 params</text>
+<text class="m" x="375.0" y="428" text-anchor="middle">sees 10×10 px</text>
+<rect class="k-orange" x="458" y="96" width="138" height="372" rx="10" />
+<text class="h" x="527.0" y="122" text-anchor="middle">Block 3</text>
+<rect class="k-orange" style="fill-opacity:0.55" x="513.0" y="167.0" width="40" height="46" rx="3"/>
+<rect class="k-orange" style="fill-opacity:0.55" x="509.0" y="171.0" width="40" height="46" rx="3"/>
+<rect class="k-orange" style="fill-opacity:0.55" x="505.0" y="175.0" width="40" height="46" rx="3"/>
+<rect class="k-orange" style="fill-opacity:1" x="501.0" y="179.0" width="40" height="46" rx="3"/>
+<text class="codes" x="527.0" y="286" text-anchor="middle">Conv2d 64→128</text>
+<text class="codes" x="527.0" y="304" text-anchor="middle">BatchNorm2d</text>
+<text class="codes" x="527.0" y="322" text-anchor="middle">ReLU</text>
+<text class="codes" x="527.0" y="340" text-anchor="middle">MaxPool2d 2×2</text>
+<text class="codeb" x="527.0" y="386" text-anchor="middle">(128, 8, 8)</text>
+<text class="m" x="527.0" y="408" text-anchor="middle">74,112 params</text>
+<text class="m" x="527.0" y="428" text-anchor="middle">sees 22×22 px</text>
+<rect class="k-orange" x="610" y="96" width="138" height="372" rx="10" />
+<text class="h" x="679.0" y="122" text-anchor="middle">Block 4</text>
+<rect class="k-orange" style="fill-opacity:0.55" x="659.0" y="174.0" width="52" height="32" rx="3"/>
+<rect class="k-orange" style="fill-opacity:0.55" x="655.0" y="178.0" width="52" height="32" rx="3"/>
+<rect class="k-orange" style="fill-opacity:0.55" x="651.0" y="182.0" width="52" height="32" rx="3"/>
+<rect class="k-orange" style="fill-opacity:1" x="647.0" y="186.0" width="52" height="32" rx="3"/>
+<text class="codes" x="679.0" y="286" text-anchor="middle">Conv2d 128→256</text>
+<text class="codes" x="679.0" y="304" text-anchor="middle">BatchNorm2d</text>
+<text class="codes" x="679.0" y="322" text-anchor="middle">ReLU</text>
+<text class="codes" x="679.0" y="340" text-anchor="middle">MaxPool2d 2×2</text>
+<text class="codeb" x="679.0" y="386" text-anchor="middle">(256, 4, 4)</text>
+<text class="m" x="679.0" y="408" text-anchor="middle">295,680 params</text>
+<text class="m" x="679.0" y="428" text-anchor="middle">sees 46×46 px</text>
+<line class="arrow" x1="141" y1="196" x2="146" y2="196"/>
+<path class="head" d="M153 196 l-7 -4 v8 z"/>
+<line class="arrow" x1="293" y1="196" x2="298" y2="196"/>
+<path class="head" d="M305 196 l-7 -4 v8 z"/>
+<line class="arrow" x1="445" y1="196" x2="450" y2="196"/>
+<path class="head" d="M457 196 l-7 -4 v8 z"/>
+<line class="arrow" x1="597" y1="196" x2="602" y2="196"/>
+<path class="head" d="M609 196 l-7 -4 v8 z"/>
+<rect class="k-teal" x="762" y="96" width="206" height="372" rx="10" />
+<text class="h" x="865.0" y="122" text-anchor="middle">Classifier head</text>
+<rect class="card" x="772" y="142" width="186" height="44" rx="8" />
+<text class="codes" x="865.0" y="161" text-anchor="middle">AdaptiveAvgPool2d(1)</text>
+<text class="m" x="865.0" y="178" text-anchor="middle">(256, 1, 1)</text>
+<rect class="card" x="772" y="194" width="186" height="44" rx="8" />
+<text class="codes" x="865.0" y="213" text-anchor="middle">Flatten</text>
+<text class="m" x="865.0" y="230" text-anchor="middle">(256,)</text>
+<rect class="card" x="772" y="246" width="186" height="44" rx="8" />
+<text class="codes" x="865.0" y="265" text-anchor="middle">Dropout(p=0.3)</text>
+<text class="m" x="865.0" y="282" text-anchor="middle">train only</text>
+<rect class="card" x="772" y="298" width="186" height="44" rx="8" />
+<text class="codes" x="865.0" y="317" text-anchor="middle">Linear(256, 9)</text>
+<text class="m" x="865.0" y="334" text-anchor="middle">(9,)</text>
+<text class="codeb" x="865.0" y="386" text-anchor="middle">9 raw logits</text>
+<text class="m" x="865.0" y="408" text-anchor="middle">2,313 params</text>
+<text class="m" x="865.0" y="428" text-anchor="middle">no softmax here</text>
+<line class="arrow" x1="749" y1="196" x2="754" y2="196"/>
+<path class="head" d="M761 196 l-7 -4 v8 z"/>
+<rect class="card" x="32" y="492" width="936" height="120" rx="10" />
+<text class="h" x="52" y="520" text-anchor="start">Total trainable parameters: 391,689</text>
+<text class="s" x="52" y="542" text-anchor="start">960 + 18,624 + 74,112 + 295,680 + 2,313 = 391,689   (allowed range 25,000 – 500,000)</text>
+<text class="lbl" x="52" y="570" text-anchor="start">Rule of thumb:</text>
+<text class="s" x="150" y="570" text-anchor="start">channels double, height and width halve → each block sees a bigger patch of tissue</text>
+<text class="lbl" x="52" y="592" text-anchor="start">Receptive field:</text>
+<text class="s" x="168" y="592" text-anchor="start">3 blocks would see only 22×22 px; the 4th block raises that to 46×46 px, most of the 64×64 patch.</text>
+<text class="m" x="32" y="636" text-anchor="start">Orange = convolution blocks   ·   Blue = input   ·   Teal = head and output</text>
+</svg>

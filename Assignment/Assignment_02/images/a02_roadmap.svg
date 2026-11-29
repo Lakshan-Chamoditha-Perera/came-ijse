@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="t d">
+<title id="t">Assignment 02 roadmap</title>
+<desc id="d">Seven stages of the Assignment 02 notebook. Stage 1 set up, sections 1 to 2. Stage 2 prepare the data, sections 3 to 7: official_classes, the balanced Hugging Face subset, make_transforms, build_datasets, make_loaders. Stage 3 build the CNN, sections 8 to 11: conv_block, HistoCNN, build_model, count_parameters. Stage 4 train and measure, sections 12 to 17: train_model, predict, classification_report. Stage 5 tune with MLflow, sections 18 to 21. Stage 6 test on unseen patients, sections 22 to 23. Stage 7 package and submit, sections 24 to 30: encode_model_to_b64, load_trained_model, TRAINED_MODEL_B64.</desc>
+<style>
+  svg {
+    --surface: #fcfcfb; --border: rgba(11,11,11,0.10); --line: #d9d8d0;
+    --ink-1: #0b0b0b; --ink-2: #52514e; --ink-3: #898781;
+    --blue: #2563eb; --blue-w: rgba(37,99,235,0.10);
+    --orange: #ea580c; --orange-w: rgba(234,88,12,0.10);
+    --teal: #0d9488; --teal-w: rgba(13,148,136,0.12);
+    --purple: #7c3aed; --purple-w: rgba(124,58,237,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --surface: #1a1a19; --border: rgba(255,255,255,0.10); --line: #3a3a36;
+      --ink-1: #ffffff; --ink-2: #c3c2b7; --ink-3: #9a988f;
+      --blue: #60a5fa; --blue-w: rgba(96,165,250,0.18);
+      --orange: #fb923c; --orange-w: rgba(251,146,60,0.18);
+      --teal: #2dd4bf; --teal-w: rgba(45,212,191,0.18);
+      --purple: #a78bfa; --purple-w: rgba(167,139,250,0.20);
+    }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink-2); }
+  .bg { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+  .title { font-size: 19px; font-weight: 600; fill: var(--ink-1); }
+  .sub { font-size: 13px; fill: var(--ink-2); }
+  .h { font-size: 14px; font-weight: 600; fill: var(--ink-1); }
+  .hs { font-size: 13.5px; font-weight: 600; fill: var(--ink-1); }
+  .s { font-size: 13px; fill: var(--ink-2); }
+  .m { font-size: 12px; fill: var(--ink-3); }
+  .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+  .code, .codes, .codeb { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; fill: var(--ink-1); }
+  .code { font-size: 12.5px; } .codes { font-size: 12px; } .codeb { font-size: 13px; font-weight: 700; }
+  .badge { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+  .card { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+  .panel { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 5 4; }
+  .k-blue { fill: var(--blue-w); stroke: var(--blue); stroke-width: 1.5; }
+  .k-orange { fill: var(--orange-w); stroke: var(--orange); stroke-width: 1.5; }
+  .k-teal { fill: var(--teal-w); stroke: var(--teal); stroke-width: 1.5; }
+  .k-purple { fill: var(--purple-w); stroke: var(--purple); stroke-width: 1.5; }
+  .f-blue { fill: var(--blue); } .f-orange { fill: var(--orange); }
+  .f-teal { fill: var(--teal); } .f-purple { fill: var(--purple); }
+  .t-blue { fill: var(--blue); } .t-orange { fill: var(--orange); }
+  .t-teal { fill: var(--teal); } .t-purple { fill: var(--purple); }
+  .arrow { fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
+  .head { fill: var(--ink-3); }
+  .loop { fill: none; stroke: var(--orange); stroke-width: 1.6; }
+  .loophead { fill: var(--orange); }
+  .yes { fill: none; stroke: var(--teal); stroke-width: 1.6; }
+  .yeshead { fill: var(--teal); }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="999" height="609" rx="12"/>
+<text class="title" x="32" y="44" text-anchor="start">Assignment 02 roadmap: from a blank Colab to the file you submit</text>
+<text class="sub" x="32" y="68" text-anchor="start">Seven stages. Each card lists its notebook sections and the assignment02.py functions it covers.</text>
+<rect class="k-blue" x="32" y="96" width="216" height="196" rx="10" />
+<circle class="f-blue" cx="56" cy="122" r="12"/>
+<text class="badge" x="56" y="126.5" text-anchor="middle">1</text>
+<text class="h" x="76" y="127" text-anchor="start">Set up</text>
+<text class="m" x="48" y="152" text-anchor="start">Sections 1-2</text>
+<text class="codes" x="46" y="180" text-anchor="start">pip install + CUDA check</text>
+<text class="codes" x="46" y="199" text-anchor="start">imports and constants</text>
+<text class="codes" x="46" y="218" text-anchor="start">CAME_WORKERS</text>
+<text class="codes" x="46" y="237" text-anchor="start">(T4 GPU runtime)</text>
+<text class="lbl" x="48" y="278" text-anchor="start">Foundation</text>
+<rect class="k-blue" x="272" y="96" width="216" height="196" rx="10" />
+<circle class="f-blue" cx="296" cy="122" r="12"/>
+<text class="badge" x="296" y="126.5" text-anchor="middle">2</text>
+<text class="h" x="316" y="127" text-anchor="start">Prepare the data</text>
+<text class="m" x="288" y="152" text-anchor="start">Sections 3-7</text>
+<text class="codes" x="286" y="180" text-anchor="start">official_classes()</text>
+<text class="codes" x="286" y="199" text-anchor="start">_load_hf_balanced_subset()</text>
+<text class="codes" x="286" y="218" text-anchor="start">make_transforms()</text>
+<text class="codes" x="286" y="237" text-anchor="start">build_datasets()</text>
+<text class="codes" x="286" y="256" text-anchor="start">make_loaders()</text>
+<text class="lbl" x="288" y="278" text-anchor="start">Task 1 · 15 marks</text>
+<rect class="k-orange" x="512" y="96" width="216" height="196" rx="10" />
+<circle class="f-orange" cx="536" cy="122" r="12"/>
+<text class="badge" x="536" y="126.5" text-anchor="middle">3</text>
+<text class="h" x="556" y="127" text-anchor="start">Build the CNN</text>
+<text class="m" x="528" y="152" text-anchor="start">Sections 8-11</text>
+<text class="codes" x="526" y="180" text-anchor="start">convolution by hand</text>
+<text class="codes" x="526" y="199" text-anchor="start">conv_block()</text>
+<text class="codes" x="526" y="218" text-anchor="start">HistoCNN / build_model()</text>
+<text class="codes" x="526" y="237" text-anchor="start">count_parameters()</text>
+<text class="lbl" x="528" y="278" text-anchor="start">Task 2 · 15 marks</text>
+<rect class="k-orange" x="752" y="96" width="216" height="196" rx="10" />
+<circle class="f-orange" cx="776" cy="122" r="12"/>
+<text class="badge" x="776" y="126.5" text-anchor="middle">4</text>
+<text class="h" x="796" y="127" text-anchor="start">Train and measure</text>
+<text class="m" x="768" y="152" text-anchor="start">Sections 12-17</text>
+<text class="codes" x="766" y="180" text-anchor="start">train_model()</text>
+<text class="codes" x="766" y="199" text-anchor="start">predict()</text>
+<text class="codes" x="766" y="218" text-anchor="start">classification_report()</text>
+<text class="codes" x="766" y="237" text-anchor="start">curves + confusion matrix</text>
+<text class="lbl" x="768" y="278" text-anchor="start">Tasks 3 + 4 · 35 marks</text>
+<line class="arrow" x1="250" y1="194.0" x2="263" y2="194.0"/>
+<path class="head" d="M270 194.0 l-7 -4 v8 z"/>
+<line class="arrow" x1="490" y1="194.0" x2="503" y2="194.0"/>
+<path class="head" d="M510 194.0 l-7 -4 v8 z"/>
+<line class="arrow" x1="730" y1="194.0" x2="743" y2="194.0"/>
+<path class="head" d="M750 194.0 l-7 -4 v8 z"/>
+<rect class="k-purple" x="32" y="342" width="296" height="196" rx="10" />
+<circle class="f-purple" cx="56" cy="368" r="12"/>
+<text class="badge" x="56" y="372.5" text-anchor="middle">5</text>
+<text class="h" x="76" y="373" text-anchor="start">Tune with MLflow</text>
+<text class="m" x="48" y="398" text-anchor="start">Sections 18-21</text>
+<text class="codes" x="48" y="426" text-anchor="start">4 settings: lr + epochs</text>
+<text class="codes" x="48" y="445" text-anchor="start">log lr, batch, epochs,</text>
+<text class="codes" x="48" y="464" text-anchor="start">validation macro recall</text>
+<text class="codes" x="48" y="483" text-anchor="start">pick the best run</text>
+<text class="codes" x="48" y="502" text-anchor="start">(validation only)</text>
+<text class="lbl" x="48" y="524" text-anchor="start">Colab only · not in the file</text>
+<rect class="k-teal" x="352" y="342" width="296" height="196" rx="10" />
+<circle class="f-teal" cx="376" cy="368" r="12"/>
+<text class="badge" x="376" y="372.5" text-anchor="middle">6</text>
+<text class="h" x="396" y="373" text-anchor="start">Test on unseen patients</text>
+<text class="m" x="368" y="398" text-anchor="start">Sections 22-23</text>
+<text class="codes" x="368" y="426" text-anchor="start">CRC_VAL_HE_7K (7,180 patches)</text>
+<text class="codes" x="368" y="445" text-anchor="start">load_unseen_patient_test()</text>
+<text class="codes" x="368" y="464" text-anchor="start">evaluate the chosen model</text>
+<text class="codes" x="368" y="483" text-anchor="start">ONCE, never to choose</text>
+<text class="codes" x="368" y="502" text-anchor="start">estimate your Stage B marks</text>
+<text class="lbl" x="368" y="524" text-anchor="start">Stand-in for the hidden test</text>
+<rect class="k-teal" x="672" y="342" width="296" height="196" rx="10" />
+<circle class="f-teal" cx="696" cy="368" r="12"/>
+<text class="badge" x="696" y="372.5" text-anchor="middle">7</text>
+<text class="h" x="716" y="373" text-anchor="start">Package and submit</text>
+<text class="m" x="688" y="398" text-anchor="start">Sections 24-30</text>
+<text class="codes" x="688" y="426" text-anchor="start">encode_model_to_b64()</text>
+<text class="codes" x="688" y="445" text-anchor="start">load_trained_model()</text>
+<text class="codes" x="688" y="464" text-anchor="start">TRAINED_MODEL_B64 = ...</text>
+<text class="codes" x="688" y="483" text-anchor="start">gate checks + CMS Stage A</text>
+<text class="codes" x="688" y="502" text-anchor="start">files.download(...)</text>
+<text class="lbl" x="688" y="524" text-anchor="start">Task 5 · 35 marks + the gate</text>
+<line class="arrow" x1="330" y1="440.0" x2="343" y2="440.0"/>
+<path class="head" d="M350 440.0 l-7 -4 v8 z"/>
+<line class="arrow" x1="650" y1="440.0" x2="663" y2="440.0"/>
+<path class="head" d="M670 440.0 l-7 -4 v8 z"/>
+<path class="arrow" d="M860 292 V316 H180 V334"/>
+<path class="head" d="M180 342 l-4 -7 h8 z"/>
+<text class="lbl" x="32" y="584" text-anchor="start">Colour key</text>
+<circle class="f-blue" cx="130" cy="580" r="7"/>
+<text class="s" x="144" y="584" text-anchor="start">data and set-up</text>
+<circle class="f-orange" cx="330" cy="580" r="7"/>
+<text class="s" x="344" y="584" text-anchor="start">model and training</text>
+<circle class="f-purple" cx="530" cy="580" r="7"/>
+<text class="s" x="544" y="584" text-anchor="start">choose (decision)</text>
+<circle class="f-teal" cx="730" cy="580" r="7"/>
+<text class="s" x="744" y="584" text-anchor="start">evaluate and ship</text>
+</svg>
