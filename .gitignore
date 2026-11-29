@@ -11,3 +11,6 @@ mlflow.db
 mlruns/
 mlartifacts/
 mlflow_server.log
+
+# Downloaded datasets (re-fetched by torchvision)
+Day 19/data/
